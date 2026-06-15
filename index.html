@@ -56,8 +56,18 @@
                 <div class="cake-info">
                     <h3>Chocolate Truffle</h3>
                     <p>Rich Belgian dark chocolate ganache.</p>
-                    <span class="price">Starting from ₹350</span>
-                    <a href="https://wa.me/1234567890?text=I'd like to order the Chocolate Truffle" class="order-btn"><i class="fab fa-whatsapp"></i> Order Now</a>
+                    <div class="cake-controls">
+                        <select class="weight-select">
+                            <option value="0.5kg">0.5 kg - ₹350</option>
+                            <option value="1kg">1 kg - ₹650</option>
+                        </select>
+                        <div class="qty-control">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" value="1" min="1" class="qty-input" readonly>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/1234567890" class="order-btn" data-name="Chocolate Truffle"><i class="fab fa-whatsapp"></i> Order Now</a>
                 </div>
             </div>
             <div class="cake-card reveal">
@@ -67,8 +77,18 @@
                 <div class="cake-info">
                     <h3>Red Velvet</h3>
                     <p>Classic velvet sponge with cream cheese frosting.</p>
-                    <span class="price">Starting from ₹400</span>
-                    <a href="https://wa.me/1234567890?text=I'd like to order the Red Velvet" class="order-btn"><i class="fab fa-whatsapp"></i> Order Now</a>
+                    <div class="cake-controls">
+                        <select class="weight-select">
+                            <option value="0.5kg">0.5 kg - ₹400</option>
+                            <option value="1kg">1 kg - ₹750</option>
+                        </select>
+                        <div class="qty-control">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" value="1" min="1" class="qty-input" readonly>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/1234567890" class="order-btn" data-name="Red Velvet"><i class="fab fa-whatsapp"></i> Order Now</a>
                 </div>
             </div>
             <div class="cake-card reveal">
@@ -78,10 +98,109 @@
                 <div class="cake-info">
                     <h3>Blueberry Bliss</h3>
                     <p>Fresh blueberry compote with vanilla bean cream.</p>
-                    <span class="price">Starting from ₹380</span>
-                    <a href="https://wa.me/1234567890?text=I'd like to order the Blueberry Bliss" class="order-btn"><i class="fab fa-whatsapp"></i> Order Now</a>
+                    <div class="cake-controls">
+                        <select class="weight-select">
+                            <option value="0.5kg">0.5 kg - ₹380</option>
+                            <option value="1kg">1 kg - ₹700</option>
+                        </select>
+                        <div class="qty-control">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" value="1" min="1" class="qty-input" readonly>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/1234567890" class="order-btn" data-name="Blueberry Bliss"><i class="fab fa-whatsapp"></i> Order Now</a>
                 </div>
             </div>
+
+            <!-- Extra Cakes (Hidden initially) -->
+            <div class="cake-card reveal extra-item" style="display: none;">
+                <div class="cake-img">
+                    <img src="https://assets.winni.in/product/primary/2024/3/94562.jpeg?dpr=1&w=500" alt="Pineapple Paradise">
+                </div>
+                <div class="cake-info">
+                    <h3>Pineapple Paradise</h3>
+                    <p>Juicy pineapple chunks with fresh cream layers.</p>
+                    <div class="cake-controls">
+                        <select class="weight-select">
+                            <option value="0.5kg">0.5 kg - ₹300</option>
+                            <option value="1kg">1 kg - ₹550</option>
+                        </select>
+                        <div class="qty-control">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" value="1" min="1" class="qty-input" readonly>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/1234567890" class="order-btn" data-name="Pineapple Paradise"><i class="fab fa-whatsapp"></i> Order Now</a>
+                </div>
+            </div>
+            <div class="cake-card reveal extra-item" style="display: none;">
+                <div class="cake-img">
+                    <img src="https://images.unsplash.com/photo-1557925923-33b27f891f88?q=80&w=600&auto=format&fit=crop" alt="Butterscotch Crunch">
+                </div>
+                <div class="cake-info">
+                    <h3>Butterscotch Crunch</h3>
+                    <p>Crunchy praline with smooth butterscotch sauce.</p>
+                    <div class="cake-controls">
+                        <select class="weight-select">
+                            <option value="0.5kg">0.5 kg - ₹320</option>
+                            <option value="1kg">1 kg - ₹600</option>
+                        </select>
+                        <div class="qty-control">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" value="1" min="1" class="qty-input" readonly>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/1234567890" class="order-btn" data-name="Butterscotch Crunch"><i class="fab fa-whatsapp"></i> Order Now</a>
+                </div>
+            </div>
+            <div class="cake-card reveal extra-item" style="display: none;">
+                <div class="cake-img">
+                    <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?q=80&w=600&auto=format&fit=crop" alt="Black Forest Delight">
+                </div>
+                <div class="cake-info">
+                    <h3>Black Forest</h3>
+                    <p>Classic German style with cherries and whipped cream.</p>
+                    <div class="cake-controls">
+                        <select class="weight-select">
+                            <option value="0.5kg">0.5 kg - ₹350</option>
+                            <option value="1kg">1 kg - ₹650</option>
+                        </select>
+                        <div class="qty-control">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" value="1" min="1" class="qty-input" readonly>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/1234567890" class="order-btn" data-name="Black Forest"><i class="fab fa-whatsapp"></i> Order Now</a>
+                </div>
+            </div>
+            <div class="cake-card reveal extra-item" style="display: none;">
+                <div class="cake-img">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=600&auto=format&fit=crop" alt="Vanilla Bean Dream">
+                </div>
+                <div class="cake-info">
+                    <h3>Vanilla Bean</h3>
+                    <p>Pure Madagascar vanilla with silky smooth frosting.</p>
+                    <div class="cake-controls">
+                        <select class="weight-select">
+                            <option value="0.5kg">0.5 kg - ₹300</option>
+                            <option value="1kg">1 kg - ₹550</option>
+                        </select>
+                        <div class="qty-control">
+                            <button class="qty-btn minus">-</button>
+                            <input type="number" value="1" min="1" class="qty-input" readonly>
+                            <button class="qty-btn plus">+</button>
+                        </div>
+                    </div>
+                    <a href="https://wa.me/1234567890" class="order-btn" data-name="Vanilla Bean"><i class="fab fa-whatsapp"></i> Order Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="center-cta" style="margin-top: 40px;">
+            <button id="expand-menu-btn" class="btn btn-secondary">View Full Menu</button>
         </div>
     </section>
 

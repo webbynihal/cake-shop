@@ -58,7 +58,19 @@ function initWhatsAppRedirect() {
     waLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             e.preventDefault();
-            const targetUrl = this.href;
+            
+            let targetUrl = this.href;
+            const card = this.closest('.cake-card');
+            
+            // If it's a cake order, build dynamic message
+            if (card) {
+                const name = this.getAttribute('data-name');
+                const weight = card.querySelector('.weight-select').value;
+                const qty = card.querySelector('.qty-input').value;
+                const message = `Hi Velvet Crumbs! I'd like to order ${qty} x ${name} (${weight}).`;
+                targetUrl = `https://wa.me/1234567890?text=${encodeURIComponent(message)}`;
+            }
+
             let count = 3;
             
             waNotif.classList.add('active');
@@ -77,8 +89,39 @@ function initWhatsAppRedirect() {
     });
 }
 
+function initQuantityHandlers() {
+    document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const input = this.parentElement.querySelector('.qty-input');
+            let val = parseInt(input.value);
+            if (this.classList.contains('plus')) {
+                input.value = val + 1;
+            } else if (val > 1) {
+                input.value = val - 1;
+            }
+        });
+    });
+}
+
+function initMenuExpand() {
+    const expandBtn = document.getElementById('expand-menu-btn');
+    const extraItems = document.querySelectorAll('.extra-item');
+    if (expandBtn) {
+        expandBtn.addEventListener('click', () => {
+            const isHidden = extraItems[0].style.display === 'none' || extraItems[0].style.display === '';
+            extraItems.forEach(item => {
+                item.style.display = isHidden ? 'block' : 'none';
+            });
+            expandBtn.textContent = isHidden ? 'Show Less' : 'View Full Menu';
+            setTimeout(reveal, 10); // थ्रेशोल्ड एनीमेशन ट्रिगर करें
+        });
+    }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     reveal();
     initHeroSlider();
     initWhatsAppRedirect();
+    initQuantityHandlers();
+    initMenuExpand();
 });
